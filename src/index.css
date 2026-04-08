@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #FF6200;
+  --primary-rgb: 255, 98, 0;
+  --color-amazon: #FF9900;
+  --color-flipkart: #2874F0;
+  --color-myntra: #FF3F6C;
+  --color-ajio: #2C3E50;
+  --color-bg-light: #F8F9FA;
+  --color-border: #EDEDED;
+  --radius-deal: 16px;
+}
+
+@layer base {
+  body {
+    background-color: #F8F9FA;
+    color: #111827;
+    font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s, color 0.5s;
+  }
+  
+  :root.dark body {
+    background-color: #121212;
+    color: white;
+  }
+  
+  /* Smooth transitions for theme switching - Apply only to body and specific containers instead of global * */
+  body {
+    transition: background-color 0.5s, color 0.5s;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

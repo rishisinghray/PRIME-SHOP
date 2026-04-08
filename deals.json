@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "title": "Apple iPhone 15 Pro (128 GB) - Natural Titanium",
+    "description": "Experience the power of A17 Pro chip and the versatility of the Pro camera system.",
+    "currentPrice": 127990,
+    "originalPrice": 134900,
+    "discount": 5,
+    "image": "https://picsum.photos/seed/iphone15pro/400/400",
+    "store": "Amazon",
+    "category": "Electronics",
+    "isHot": true,
+    "affiliateUrl": "https://amazon.in",
+    "savedAt": "2026-04-07T10:00:00Z",
+    "clicks": 150
+  },
+  {
+    "id": "2",
+    "title": "Samsung Galaxy S24 Ultra 5G",
+    "description": "The ultimate premium smartphone with 200MP camera and S Pen.",
+    "currentPrice": 129999,
+    "originalPrice": 144999,
+    "discount": 10,
+    "image": "https://picsum.photos/seed/s24ultra/400/400",
+    "store": "Flipkart",
+    "category": "Electronics",
+    "isHot": true,
+    "affiliateUrl": "https://flipkart.com",
+    "savedAt": "2026-04-07T11:00:00Z",
+    "clicks": 85
+  }
+]

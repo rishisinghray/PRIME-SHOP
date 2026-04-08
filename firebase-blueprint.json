@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "SavedDeal": {
+      "title": "Saved Deal",
+      "description": "A deal saved by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "image": { "type": "string" },
+        "currentPrice": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "discount": { "type": "number" },
+        "store": { "type": "string" },
+        "affiliateUrl": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "currentPrice", "store", "affiliateUrl", "savedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon codes",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discount": { "type": "string" },
+        "description": { "type": "string" },
+        "expiryDate": { "type": "string", "format": "date" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["code", "discount", "isActive"]
+    },
+    "AppSettings": {
+      "title": "App Settings",
+      "description": "Global application configuration",
+      "type": "object",
+      "properties": {
+        "telegramBotToken": { "type": "string" },
+        "telegramChatId": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "adminOnlyMode": { "type": "boolean" },
+        "adsenseClientId": { "type": "string" },
+        "appAnimation": { "type": "string", "enum": ["default", "smooth", "fast", "none"] }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/users/{userId}/savedDeals/{dealId}": {
+      "schema": "SavedDeal",
+      "description": "Deals saved by a specific user"
+    },
+    "/deals/{dealId}": {
+      "schema": "SavedDeal",
+      "description": "Global deals collection"
+    },
+    "categories/{categoryId}": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "emoji": { "type": "string" }
+        },
+        "required": ["name", "emoji"]
+      },
+      "description": "Product categories"
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "product": { "type": "string" },
+          "customer": { "type": "string" },
+          "price": { "type": "number" },
+          "status": { "type": "string", "enum": ["Pending", "Shipped", "Delivered"] },
+          "image": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "product", "customer", "price", "status", "timestamp"]
+      },
+      "description": "Sales orders (for admin tracking)"
+    },
+    "/notifications/{notificationId}": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "message": { "type": "string" },
+          "type": { "type": "string", "enum": ["deal", "system", "alert"] },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "isRead": { "type": "boolean" },
+          "userId": { "type": "string" }
+        },
+        "required": ["title", "message", "type", "timestamp", "userId"]
+      },
+      "description": "User notifications"
+    },
+    "/coupons/{couponId}": {
+      "schema": "Coupon",
+      "description": "Promotional coupons"
+    },
+    "/settings/global": {
+      "schema": "AppSettings",
+      "description": "Global app settings"
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "displayName": { "type": "string" },
+          "photoURL": { "type": "string" },
+          "totalSavings": { "type": "number" },
+          "dealsClicked": { "type": "number" }
+        },
+        "required": ["displayName", "totalSavings"]
+      },
+      "description": "User leaderboard data"
+    }
+  }
+}

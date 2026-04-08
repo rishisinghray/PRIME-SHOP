@@ -1,0 +1,5 @@
+{
+  "name": "PRIME STORE",
+  "description": "A premium, mobile-first Deals & Coupon platform with advanced deal discovery, custom Node.js backend, and seamless dark mode transitions.",
+  "requestFramePermissions": ["identity-credentials-get"]
+}
